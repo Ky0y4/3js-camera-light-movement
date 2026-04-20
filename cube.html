@@ -1,0 +1,115 @@
+<!--rolling cylinder (left and right)-->
+<!--press space to jump-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.2/TweenMax.min.js"></script>
+    <script>
+        
+            var scene = new THREE.Scene();
+            var camera = new THREE.PerspectiveCamera(
+                60,
+                window.innerWidth/window.innerHeight,
+                1.0,
+                1000.0
+            );
+          
+            
+            
+            var renderer = new THREE.WebGLRenderer({antialias: true});
+            renderer.setClearColor("#87CEEB");
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.body.appendChild(renderer.domElement);
+
+
+            window.addEventListener('resize', () => {
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                camera.aspect = window.innerWidth / window.innerHeight;
+
+                camera.updateProjectionMatrix();
+            })
+
+            var box = new THREE.BoxGeometry(1, 1, 1);
+
+            var mat = new THREE.MeshPhongMaterial({color: 0xFFA500, shininess: 50});
+
+            var mesh = new THREE.Mesh(box, mat);
+            scene.add(mesh);
+            
+            var light = new THREE.DirectionalLight(0xffffff, 1);
+            light.position.set(5, 5, 5);
+            scene.add(light);
+
+            var helper = new THREE.PointLightHelper(light, 0.3);
+            scene.add(helper);
+
+            var render = function() 
+            {
+                requestAnimationFrame(render);
+                renderer.render(scene, camera);
+                
+            }
+
+            render();
+            
+            let theta = 0;
+            let phi = 1.2;
+
+            let ltheta = 0;
+            let lphi = 1.2;
+
+            let r = 5;
+
+            function updateCamera() {
+                camera.position.x = r * Math.sin(phi) * Math.sin(theta);
+                camera.position.y = r * Math.cos(phi);
+                camera.position.z = r * Math.sin(phi) * Math.cos(theta);
+
+                camera.lookAt(mesh.position);
+            }
+            function updateLight() {
+                light.position.x = r * Math.sin(lphi) * Math.sin(ltheta);
+                light.position.y = r * Math.cos(lphi);
+                light.position.z = r * Math.sin(lphi) * Math.cos(ltheta);
+            }
+
+            document.addEventListener('keydown', (e) => {
+                // CAMERA (arrow keys)
+                switch (e.code) {
+                    case 'ArrowLeft': theta -= 0.1; break;
+                    case 'ArrowRight': theta += 0.1; break;
+                    case 'ArrowUp': phi -= 0.1; break;
+                    case 'ArrowDown': phi += 0.1; break;
+                }
+
+                // LIGHT (WASD)
+                switch (e.code) {
+                    case 'KeyA': ltheta -= 0.1; break;
+                    case 'KeyD': ltheta += 0.1; break;
+                    case 'KeyW': lphi -= 0.1; break;
+                    case 'KeyS': lphi += 0.1; break;
+                }
+
+                phi = Math.max(0.1, Math.min(Math.PI - 0.1, phi));
+                lphi = Math.max(0.1, Math.min(Math.PI - 0.1, lphi));
+
+                updateCamera();
+                updateLight();
+            });
+
+
+        
+                    
+
+    </script>
+</body>
+</html>
