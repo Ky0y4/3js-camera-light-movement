@@ -43,6 +43,7 @@
             var mat = new THREE.MeshPhongMaterial({color: 0xFFA500, shininess: 50});
 
             var mesh = new THREE.Mesh(box, mat);
+            
             scene.add(mesh);
             
             var light = new THREE.DirectionalLight(0xffffff, 1);
@@ -56,7 +57,7 @@
             {
                 requestAnimationFrame(render);
                 renderer.render(scene, camera);
-                
+                mesh.rotation.y += 0.001;
             }
 
             render();
